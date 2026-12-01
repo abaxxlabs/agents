@@ -1,0 +1,59 @@
+# Multi-replica topology for the concurrency harness. Use it on top of the base file:
+#   docker compose -p agents-playground-load -f docker-compose.yml -f docker-compose.load.yml up -d --build
+# The base single-replica service is disabled; four replicas publish 3101-3104.
+x-load-replica: &load-replica
+  image: ${PLAYGROUND_IMAGE:-agents-playground:local}
+  command: ["node", "src/server.mjs"]
+  environment:
+    AGENTS_MASTER_KEY: ${PLAYGROUND_MASTER_KEY:-}
+    PLAYGROUND_ENV_FILE: /var/lib/playground/.env
+    PLAYGROUND_HTTP_MODE: local
+    PLAYGROUND_NEW_SESSION_RATE_LIMIT: ${PLAYGROUND_NEW_SESSION_RATE_LIMIT:-1000}
+    PLAYGROUND_NEW_SESSION_RATE_WINDOW_MS: ${PLAYGROUND_NEW_SESSION_RATE_WINDOW_MS:-60000}
+    PLAYGROUND_MAX_VISITOR_SESSIONS: ${PLAYGROUND_MAX_VISITOR_SESSIONS:-120}
+    PLAYGROUND_MAX_LOCAL_SESSIONS: ${PLAYGROUND_MAX_LOCAL_SESSIONS:-25}
+    HOST: 0.0.0.0
+    PORT: 3100
+    PLAYGROUND_TRUST_COMPOSE_GATEWAY: "true"
+  volumes:
+    - playground_config:/var/lib/playground
+  extra_hosts:
+    - host.docker.internal:host-gateway
+  depends_on:
+    setup:
+      condition: service_completed_successfully
+  healthcheck:
+    test:
+      - CMD
+      - node
+      - -e
+      - "fetch('http://127.0.0.1:3100/healthz').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+    interval: 5s
+    timeout: 3s
+    retries: 12
+    start_period: 10s
+  stop_grace_period: 15s
+
+services:
+  playground:
+    profiles: ["single-replica"]
+
+  playground-1:
+    <<: *load-replica
+    ports:
+      - "127.0.0.1:${PLAYGROUND_LOAD_PORT_1:-3101}:3100"
+
+  playground-2:
+    <<: *load-replica
+    ports:
+      - "127.0.0.1:${PLAYGROUND_LOAD_PORT_2:-3102}:3100"
+
+  playground-3:
+    <<: *load-replica
+    ports:
+      - "127.0.0.1:${PLAYGROUND_LOAD_PORT_3:-3103}:3100"
+
+  playground-4:
+    <<: *load-replica
+    ports:
+      - "127.0.0.1:${PLAYGROUND_LOAD_PORT_4:-3104}:3100"

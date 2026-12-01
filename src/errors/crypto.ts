@@ -67,7 +67,7 @@ export class MasterKeyMissingError extends AgentScopeError {
       'MASTER_KEY_MISSING',
       // Points at parseMasterKeyHex (not raw Buffer.from) because Buffer.from silently drops
       // non-hex characters and produces an undersized buffer.
-      "Master key not provided. Pass a 32-byte Buffer as injections.masterKey to AgentScope.create(config, injections). For env-var bootstrap, import parseMasterKeyHex from '@abaxxlabs/agents/bootstrap' (strict 64-hex validation). See docs/migrations/byok.md for full examples.",
+      "Master key not provided. Pass a 32-byte Buffer as injections.masterKey to AgentScope.create(config, injections). For env-var bootstrap, import parseMasterKeyHex from '@abaxxlabs/agents/bootstrap' (strict 64-hex validation). See the installation guide for the master key setup: https://abaxxtech.github.io/agents/documentation/guides/installation",
       {},
     );
     this.name = 'MasterKeyMissingError';

@@ -16,8 +16,8 @@
  * CLI: agents migrate-check
  *
  * Read-only diagnostic that scans a consumer codebase for BYOK migration signals
- * and categorizes the codebase into one of the four migration cases documented in
- * `docs/migrations/byok.md`. Writes nothing; no network connections.
+ * and categorizes the codebase into one of the four BYOK master key migration
+ * cases. Writes nothing; no network connections.
  *
  * Regex, not AST: an AST parse would be more precise but adds heavyweight deps and
  * parse-failure modes (mixed JS/TS, syntax errors, decorator metadata). The failure
@@ -65,18 +65,12 @@ export interface Hit {
 
 /** Top-level categorization result. */
 export interface Categorization {
-  /** Migration case from `docs/migrations/byok.md`, or null if no signals found. */
+  /** Migration case identifier, or null if no signals found. */
   caseId:
-    | '#1'
-    | '#2'
-    | '#3-#4'
-    | 'trap'
-    | 'no-master-key'
-    | 'no-agents-code'
-    | 'config-advisory-only';
+    '#1' | '#2' | '#3-#4' | 'trap' | 'no-master-key' | 'no-agents-code' | 'config-advisory-only';
   /** Human-readable summary headline. */
   headline: string;
-  /** Pointer paragraphs — what to read in `docs/migrations/byok.md`. */
+  /** Human-readable guidance paragraphs for the detected case. */
   guidance: string[];
 }
 
@@ -410,8 +404,9 @@ export function categorize(hits: Hit[]): Categorization {
         'You may be sourcing the master key from KMS, a config callback, or',
         'another path the scanner did not recognize. Inspect each AgentScope.create',
         'call manually and confirm the second `injections` argument supplies a',
-        '32-byte Buffer via injections.masterKey.',
-        'For non-env hex sources see docs/migrations/byok.md § "Case #4".',
+        '32-byte Buffer via injections.masterKey. For non-env key sources, validate',
+        'and brand the key at the consumer boundary (asMasterKey for raw bytes,',
+        'parseMasterKeyHex for hex) before passing it as injections.masterKey.',
       ],
     };
   }
@@ -424,8 +419,10 @@ export function categorize(hits: Hit[]): Categorization {
       headline: 'Trap detected — both env-read AND encryption.masterKey config sites present.',
       guidance: [
         'Previously the env var silently won and the config field was dead code.',
-        'Run the environment audit in docs/migrations/byok.md § "Environment audit',
-        '(do this first)" before applying any of the four worked examples.',
+        'Run the Environment audit before applying any migration step: confirm',
+        'which source (env var or config field) holds the key value that was',
+        'actually wrapping your column keys. If both are set and you cannot',
+        'confirm they match byte-for-byte, treat the env var as canonical.',
         'Once you have identified the canonical key value, you will be in case #1',
         '(env-only) or case #2 (config-hex). Do NOT migrate without the audit —',
         'copying the wrong key into injections.masterKey will corrupt every',
@@ -440,17 +437,20 @@ export function categorize(hits: Hit[]): Categorization {
         ? [
             `Also detected ${envWrites} process.env.AGENTS_MASTER_KEY = ... write site(s) —`,
             'this is the runtime control-channel pattern. Replace each write',
-            'with an explicit Buffer argument to AgentScope.create per § "Case #1".',
+            'with an explicit Buffer argument to AgentScope.create.',
           ]
         : [];
     return {
       caseId: '#1',
       headline: 'Case #1 — env-only master key.',
       guidance: [
-        'If you are keeping the same key value: see docs/migrations/byok.md § "Case #1".',
+        'If you are keeping the same key value: read it once at bootstrap and',
+        'pass the resulting Buffer as injections.masterKey. No data rewrap is',
+        'required for the same key.',
         'If you are rotating the key as part of this upgrade (KMS migration, fresh',
-        'credential, security incident): see § "Case #3" or § "Case #4" and read',
-        'the rewrapColumnKey migration protocol BEFORE applying the upgrade.',
+        'credential, security incident): complete the shape migration under the OLD',
+        'key first, then rewrap the column keys with rewrapColumnKey BEFORE',
+        'switching to the new value.',
         ...envWriteWarning,
       ],
     };
@@ -461,11 +461,11 @@ export function categorize(hits: Hit[]): Categorization {
       caseId: '#2',
       headline: 'Case #2 — config-hex master key (no env-read sites detected).',
       guidance: [
-        'See docs/migrations/byok.md § "Case #2".',
         'The hex string moves out of config (no longer a config field at the',
         'type level) and becomes a Buffer in injections. Decoding moves to your',
         'consumer boundary via parseMasterKeyHex from @abaxxlabs/agents/bootstrap.',
-        'If you are also rotating the key value: see § "Case #4".',
+        'If you are also rotating the key value: complete the shape migration',
+        'under the old key first, then rewrap the column keys before switching.',
       ],
     };
   }
@@ -476,8 +476,8 @@ export function categorize(hits: Hit[]): Categorization {
     headline: 'Master-key signal found (env writes only — unusual pattern).',
     guidance: [
       'Detected env writes but no reads or config-writes. This is rare; you may',
-      'be in a test fixture or migration script. See docs/migrations/byok.md § "Case #1"',
-      'and replace the writes with explicit Buffer arguments to AgentScope.create.',
+      'be in a test fixture or migration script. Replace the writes with explicit',
+      'Buffer arguments to AgentScope.create.',
     ],
   };
 }
@@ -577,7 +577,9 @@ function printReport(hits: Hit[], report: Categorization, root: string): void {
   }
 
   console.log('This script is read-only. Nothing in your codebase has been modified.');
-  console.log('Full migration guide: docs/migrations/byok.md');
+  console.log(
+    'Master key setup reference: https://abaxxtech.github.io/agents/documentation/guides/installation',
+  );
 }
 
 // ─── Public entrypoint ────────────────────────────────────────────────────────
