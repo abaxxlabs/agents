@@ -1,0 +1,462 @@
+{
+  "startedAt": "2026-11-24T17:34:50.358Z",
+  "finishedAt": "2026-11-24T17:34:51.334Z",
+  "durationMs": 637,
+  "wallClockMs": 976,
+  "config": {
+    "sessions": 100,
+    "replicas": [
+      "http://127.0.0.1:3101",
+      "http://127.0.0.1:3102",
+      "http://127.0.0.1:3103",
+      "http://127.0.0.1:3104"
+    ],
+    "timeoutMs": 30000,
+    "maxLocal": 25,
+    "capProbe": true
+  },
+  "totals": {
+    "sessions": 100,
+    "completed": 100,
+    "errors": 0
+  },
+  "latencies": {
+    "login": {
+      "count": 100,
+      "p50": 258.4,
+      "p95": 276,
+      "p99": 300.9,
+      "max": 305
+    },
+    "agent-create": {
+      "count": 100,
+      "p50": 21.8,
+      "p95": 31.2,
+      "p99": 56,
+      "max": 67.7
+    },
+    "credential": {
+      "count": 100,
+      "p50": 20.3,
+      "p95": 52,
+      "p99": 77.7,
+      "max": 78.9
+    },
+    "query": {
+      "count": 100,
+      "p50": 116.8,
+      "p95": 202.5,
+      "p99": 208.5,
+      "max": 210.1
+    },
+    "direct-sql": {
+      "count": 100,
+      "p50": 114.4,
+      "p95": 176.2,
+      "p99": 185.9,
+      "max": 186.2
+    },
+    "raw-bytes": {
+      "count": 100,
+      "p50": 5.6,
+      "p95": 22.4,
+      "p99": 27.1,
+      "max": 28.6
+    },
+    "audit": {
+      "count": 100,
+      "p50": 3.5,
+      "p95": 15.5,
+      "p99": 30.1,
+      "max": 30.1
+    },
+    "reset": {
+      "count": 100,
+      "p50": 7.2,
+      "p95": 27.6,
+      "p99": 44.5,
+      "max": 49
+    },
+    "audit-verify": {
+      "count": 100,
+      "p50": 7.1,
+      "p95": 19.9,
+      "p99": 29.3,
+      "max": 35.8
+    }
+  },
+  "replicas": [
+    {
+      "url": "http://127.0.0.1:3101",
+      "assigned": 25,
+      "completed": 25,
+      "localCapacity": 25,
+      "localSessions": 25,
+      "localRuntimes": 25,
+      "globalSessions": 100,
+      "connections": {
+        "shared": 10,
+        "direct": 2,
+        "control": 4
+      },
+      "resources": {
+        "cpuPercent": 139.75,
+        "memoryBytes": 204505088,
+        "memoryLimitBytes": null
+      },
+      "latencies": {
+        "login": {
+          "count": 25,
+          "p50": 251.1,
+          "p95": 253.3,
+          "p99": 300.9,
+          "max": 300.9
+        },
+        "agent-create": {
+          "count": 25,
+          "p50": 23.6,
+          "p95": 31.2,
+          "p99": 38.1,
+          "max": 38.1
+        },
+        "credential": {
+          "count": 25,
+          "p50": 28.6,
+          "p95": 38.4,
+          "p99": 44.4,
+          "max": 44.4
+        },
+        "query": {
+          "count": 25,
+          "p50": 65,
+          "p95": 110.4,
+          "p99": 137.5,
+          "max": 137.5
+        },
+        "direct-sql": {
+          "count": 25,
+          "p50": 135.6,
+          "p95": 185.9,
+          "p99": 186.2,
+          "max": 186.2
+        },
+        "raw-bytes": {
+          "count": 25,
+          "p50": 14.3,
+          "p95": 22.4,
+          "p99": 28.6,
+          "max": 28.6
+        },
+        "audit": {
+          "count": 25,
+          "p50": 10.2,
+          "p95": 30.1,
+          "p99": 30.1,
+          "max": 30.1
+        },
+        "reset": {
+          "count": 25,
+          "p50": 14.8,
+          "p95": 44.5,
+          "p99": 49,
+          "max": 49
+        },
+        "audit-verify": {
+          "count": 25,
+          "p50": 9.8,
+          "p95": 29.3,
+          "p99": 35.8,
+          "max": 35.8
+        }
+      },
+      "errors": 0
+    },
+    {
+      "url": "http://127.0.0.1:3102",
+      "assigned": 25,
+      "completed": 25,
+      "localCapacity": 25,
+      "localSessions": 25,
+      "localRuntimes": 25,
+      "globalSessions": 100,
+      "connections": {
+        "shared": 10,
+        "direct": 2,
+        "control": 4
+      },
+      "resources": {
+        "cpuPercent": 142.63,
+        "memoryBytes": 186351616,
+        "memoryLimitBytes": null
+      },
+      "latencies": {
+        "login": {
+          "count": 25,
+          "p50": 250.9,
+          "p95": 253.3,
+          "p99": 284.6,
+          "max": 284.6
+        },
+        "agent-create": {
+          "count": 25,
+          "p50": 21,
+          "p95": 24.1,
+          "p99": 48.7,
+          "max": 48.7
+        },
+        "credential": {
+          "count": 25,
+          "p50": 19,
+          "p95": 26.2,
+          "p99": 52.1,
+          "max": 52.1
+        },
+        "query": {
+          "count": 25,
+          "p50": 116.2,
+          "p95": 204.9,
+          "p99": 210.1,
+          "max": 210.1
+        },
+        "direct-sql": {
+          "count": 25,
+          "p50": 138.5,
+          "p95": 161,
+          "p99": 164.3,
+          "max": 164.3
+        },
+        "raw-bytes": {
+          "count": 25,
+          "p50": 8,
+          "p95": 26,
+          "p99": 27.1,
+          "max": 27.1
+        },
+        "audit": {
+          "count": 25,
+          "p50": 3.6,
+          "p95": 12.1,
+          "p99": 15.5,
+          "max": 15.5
+        },
+        "reset": {
+          "count": 25,
+          "p50": 10.3,
+          "p95": 20.1,
+          "p99": 21.6,
+          "max": 21.6
+        },
+        "audit-verify": {
+          "count": 25,
+          "p50": 8.5,
+          "p95": 15.3,
+          "p99": 20.1,
+          "max": 20.1
+        }
+      },
+      "errors": 0
+    },
+    {
+      "url": "http://127.0.0.1:3103",
+      "assigned": 25,
+      "completed": 25,
+      "localCapacity": 25,
+      "localSessions": 25,
+      "localRuntimes": 25,
+      "globalSessions": 100,
+      "connections": {
+        "shared": 10,
+        "direct": 2,
+        "control": 4
+      },
+      "resources": {
+        "cpuPercent": 150.05,
+        "memoryBytes": 211288064,
+        "memoryLimitBytes": null
+      },
+      "latencies": {
+        "login": {
+          "count": 25,
+          "p50": 272.6,
+          "p95": 276,
+          "p99": 305,
+          "max": 305
+        },
+        "agent-create": {
+          "count": 25,
+          "p50": 21.7,
+          "p95": 24.8,
+          "p99": 67.7,
+          "max": 67.7
+        },
+        "credential": {
+          "count": 25,
+          "p50": 20.5,
+          "p95": 64.1,
+          "p99": 77.7,
+          "max": 77.7
+        },
+        "query": {
+          "count": 25,
+          "p50": 178.6,
+          "p95": 203.4,
+          "p99": 208.5,
+          "max": 208.5
+        },
+        "direct-sql": {
+          "count": 25,
+          "p50": 90,
+          "p95": 121.7,
+          "p99": 126,
+          "max": 126
+        },
+        "raw-bytes": {
+          "count": 25,
+          "p50": 3.8,
+          "p95": 8.6,
+          "p99": 9.6,
+          "max": 9.6
+        },
+        "audit": {
+          "count": 25,
+          "p50": 2.4,
+          "p95": 4.9,
+          "p99": 6.6,
+          "max": 6.6
+        },
+        "reset": {
+          "count": 25,
+          "p50": 6.1,
+          "p95": 9.9,
+          "p99": 11.1,
+          "max": 11.1
+        },
+        "audit-verify": {
+          "count": 25,
+          "p50": 5.9,
+          "p95": 10.6,
+          "p99": 11.3,
+          "max": 11.3
+        }
+      },
+      "errors": 0
+    },
+    {
+      "url": "http://127.0.0.1:3104",
+      "assigned": 25,
+      "completed": 25,
+      "localCapacity": 25,
+      "localSessions": 25,
+      "localRuntimes": 25,
+      "globalSessions": 100,
+      "connections": {
+        "shared": 10,
+        "direct": 2,
+        "control": 4
+      },
+      "resources": {
+        "cpuPercent": 151.52,
+        "memoryBytes": 205303808,
+        "memoryLimitBytes": null
+      },
+      "latencies": {
+        "login": {
+          "count": 25,
+          "p50": 261.9,
+          "p95": 266.1,
+          "p99": 296.2,
+          "max": 296.2
+        },
+        "agent-create": {
+          "count": 25,
+          "p50": 24.3,
+          "p95": 31.2,
+          "p99": 56,
+          "max": 56
+        },
+        "credential": {
+          "count": 25,
+          "p50": 25.1,
+          "p95": 54.2,
+          "p99": 78.9,
+          "max": 78.9
+        },
+        "query": {
+          "count": 25,
+          "p50": 142.7,
+          "p95": 196.5,
+          "p99": 197.3,
+          "max": 197.3
+        },
+        "direct-sql": {
+          "count": 25,
+          "p50": 101.7,
+          "p95": 144.2,
+          "p99": 147.8,
+          "max": 147.8
+        },
+        "raw-bytes": {
+          "count": 25,
+          "p50": 4.9,
+          "p95": 13.3,
+          "p99": 15.4,
+          "max": 15.4
+        },
+        "audit": {
+          "count": 25,
+          "p50": 3.5,
+          "p95": 5.4,
+          "p99": 5.8,
+          "max": 5.8
+        },
+        "reset": {
+          "count": 25,
+          "p50": 6.6,
+          "p95": 13.1,
+          "p99": 14.4,
+          "max": 14.4
+        },
+        "audit-verify": {
+          "count": 25,
+          "p50": 6.8,
+          "p95": 13,
+          "p99": 13.1,
+          "max": 13.1
+        }
+      },
+      "errors": 0
+    }
+  ],
+  "capProbe": {
+    "replica": "http://127.0.0.1:3101",
+    "otherReplica": "http://127.0.0.1:3102",
+    "maxLocal": 25,
+    "localSessionsBefore": 25,
+    "filled": 0,
+    "rejectedStatus": 503,
+    "rejectedError": "VisitorSessionCapacityError",
+    "globalSessionsBefore": 100,
+    "globalSessionsAfter": 100,
+    "localSessionsAfter": 25,
+    "otherReplicaAdmitted": null,
+    "otherReplicaError": null,
+    "failures": [],
+    "verdict": "partial",
+    "claims": {
+      "rejectedWithCapacityError": "pass",
+      "rejectionFromLocalCap": "pass",
+      "noSessionRow": "pass",
+      "replicaAtLocalCap": "pass",
+      "fillCompleted": "pass",
+      "otherReplicaAdmits": "not-measured"
+    },
+    "deltas": {
+      "localRejections": 1,
+      "globalRejections": 0,
+      "globalSessions": 0
+    },
+    "errors": []
+  },
+  "errors": [],
+  "capRespected": true
+}

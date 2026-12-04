@@ -1,6 +1,6 @@
 # Security and Storage Boundaries
 
-This guide describes the current cryptography, trust, storage, and audit behavior of Agents++. It is the canonical public reference for these boundaries.
+This guide describes the current cryptographic, trust, storage, and audit behavior of Agents++, including the boundaries that apply to each area. It is the primary public reference for these boundaries.
 
 ## Cryptography Locations
 
