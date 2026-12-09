@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.74.7] - 2026-12-09
+
+### Fixed
+
+- demo: changes; docs-site: internal changes.
+- demo: changes.
+
+## [0.74.6] - 2026-12-02
+
+### Fixed
+
+- packages: internal changes.
+
 ## [0.74.5] - 2026-12-01
 
 ### Fixed
